@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f4f2ec">
 <title>Elaina Price</title>
 <meta name="description" content="Redefining Expertise in Real Estate">
 <meta name="robots" content="index, follow">
@@ -30,7 +30,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231A1612'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' fill='%23ffffff' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&family=Questrial&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; }
@@ -38,144 +38,299 @@
   body {
     font-family: 'Jost', sans-serif;
     font-weight: 300;
-    background: #fff;
+    background: #f4f2ec;
     color: #1A1612;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
 
+  /* ── HOME ── */
   .landing {
+    position: relative;
+    background: #f4f2ec;
+    color: #1c2023;
+    font-family: 'Questrial', 'Jost', sans-serif;
+    font-weight: 400;
+  }
+
+  .mast {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
     display: flex;
-    flex-direction: column;
-    min-height: 100dvh;
+    justify-content: center;
+    align-items: center;
+    padding: 1.45rem 1.25rem 2.2rem;
+    background: linear-gradient(to bottom, rgba(244, 242, 236, 0.42) 0%, rgba(244, 242, 236, 0.08) 62%, rgba(244, 242, 236, 0) 100%);
   }
 
-  .photo-wrap {
-    width: 100%;
-    aspect-ratio: 1 / 1;
+  .wordmark {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(1.14rem, 2.4vw, 1.55rem);
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #1c2023;
+    padding-left: 0.42em;
+    line-height: 1;
+    text-shadow: 0 0 16px #f4f2ec, 0 0 6px #f4f2ec, 0 1px 0 rgba(244, 242, 236, 0.95);
+  }
+
+  .wordmark:hover { color: #8d7563; }
+
+  .hero {
+    position: relative;
+    height: clamp(520px, 78vh, 900px);
     overflow: hidden;
-    flex-shrink: 0;
+    background: #e6dcce;
   }
 
-  .photo-wrap img {
+  .hero img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 15%;
+    object-position: 46% 36%;
     display: block;
+    filter: sepia(0.16) contrast(0.95) brightness(1.05);
   }
 
-  .content-panel {
-    background: #fff;
-    padding: 2.8rem 1.6rem 3rem;
+  .hero-wash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgba(244, 242, 236, 0.18), rgba(244, 242, 236, 0) 18%),
+      linear-gradient(to top, rgba(244, 242, 236, 0.2), rgba(244, 242, 236, 0) 14%);
+  }
+
+  .sheet {
+    width: min(760px, calc(100% - 2.4rem));
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .about { padding: 4.6rem 0 2.2rem; }
+  .explore { padding: 2.4rem 0 2.6rem; }
+  .newsletter { padding: 2.6rem 0 4.2rem; }
+
+  .section-head {
     display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-
-  h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.8rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.15rem 0.7rem;
     font-weight: 300;
-    line-height: 1.0;
-    color: #1A1612;
-    margin-bottom: 0.3rem;
-    letter-spacing: -0.01em;
+    color: #1c2023;
   }
 
-  h1 em {
-    font-style: italic;
-    color: #4A4540;
-  }
-
-  .subtitle {
-    font-size: 0.6rem;
-    font-weight: 500;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #9B6B4B;
-    margin-bottom: 1.4rem;
-    margin-top: 0.5rem;
-  }
-
-  .section-heading {
+  .kicker {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.35rem;
+    font-weight: 300;
+    font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    line-height: 1;
+    padding-left: 0.38em;
+  }
+
+  .flourish {
+    font-family: 'Bodoni Moda', 'Cormorant Garamond', serif;
+    font-style: italic;
     font-weight: 400;
-    color: #1A1612;
-    margin-bottom: 1rem;
+    font-size: clamp(1.9rem, 4.4vw, 2.7rem);
+    letter-spacing: 0.01em;
+    line-height: 1;
+    text-transform: none;
+  }
+
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+    line-height: 1.35;
+    color: #1c2023;
+    margin: 1.15rem 0 0;
   }
 
   .bio {
-    font-size: 0.88rem;
-    line-height: 1.85;
-    color: #4A4540;
-    margin-bottom: 2rem;
+    max-width: 40rem;
+    margin: 2.15rem auto 0;
+    font-size: 0.97rem;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+    color: #1c2023;
   }
 
-  .bio p { margin-bottom: 0.9rem; }
+  .bio p { margin: 0 0 1.2rem; }
   .bio p:last-child { margin-bottom: 0; }
 
-  .nav-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    margin-bottom: 2.4rem;
+  .rule {
+    width: min(1080px, 88%);
+    height: 1px;
+    margin: 0.4rem auto;
+    border: 0;
+    background: #bba491;
   }
 
-  .nav-btn {
+  .index-nav {
+    width: min(560px, 100%);
+    margin: 2rem auto 0;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 1.2rem;
-    border: 1px solid #D6CFC7;
-    background: #fff;
-    color: #1A1612;
-    font-family: 'Jost', sans-serif;
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 0.2em;
+    flex-direction: column;
+  }
+
+  .index-link {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 1.28rem;
+    letter-spacing: 0.28em;
     text-transform: uppercase;
     text-decoration: none;
+    color: #1c2023;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0.85rem 0.4rem 0.85rem 0.28em;
+    border-bottom: 1px solid #bba491;
+  }
+
+  .index-nav .index-link:first-child { border-top: 1px solid #bba491; }
+  .index-link:hover { color: #8d7563; }
+
+  .nl-title {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 6.5vw, 3.9rem);
+    line-height: 1.05;
+    color: #1c2023;
+    font-style: normal;
+  }
+
+  .nl-lead {
+    max-width: 34rem;
+    margin: 1rem auto 0;
+    font-size: 0.94rem;
+    line-height: 1.85;
+    letter-spacing: 0.025em;
+    color: #1c2023;
+  }
+
+  .nl-form {
+    position: relative;
+    width: min(440px, 100%);
+    margin: 1.7rem auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .nl-form input[type="email"] {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #1c2023;
+    border-radius: 1px;
+    color: #1c2023;
+    font-family: 'Questrial', 'Jost', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.03em;
+    padding: 0.95rem 1.05rem;
+    outline: none;
+  }
+
+  .nl-form input::placeholder { color: #5c5854; opacity: 1; }
+  .nl-form input:focus { box-shadow: 0 0 0 1px #1c2023; }
+
+  .nl-form button {
+    width: 100%;
+    background: #e6dcce;
+    color: #1c2023;
+    border: none;
+    border-radius: 0;
+    font-family: 'Questrial', 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    padding: 1.05rem 1rem;
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
     min-height: 52px;
   }
 
-  .nav-btn:active,
-  .nav-btn:hover {
-    background: #1A1612;
-    border-color: #1A1612;
-    color: #fff;
+  .nl-form button:hover { background: #ddd3c3; }
+  .nl-form button:disabled { opacity: 0.65; cursor: wait; }
+
+  .nl-form .form-note {
+    font-family: 'Questrial', 'Jost', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    color: #1c2023;
+    margin: 0.35rem 0 0;
+    line-height: 1.6;
+    text-align: center;
   }
 
-  .nav-btn .arrow { opacity: 0.4; font-size: 0.9rem; }
-  .nav-btn:active .arrow,
-  .nav-btn:hover .arrow { opacity: 1; }
-
-  .nav-btn.external { color: #9B6B4B; border-color: #9B6B4B; }
-  .nav-btn.external:active,
-  .nav-btn.external:hover {
-    background: #9B6B4B;
-    border-color: #9B6B4B;
-    color: #fff;
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
   }
 
-  .footer-strip {
-    margin-top: auto;
-    padding-top: 2rem;
-    border-top: 1px solid #E8E4DF;
+  .colophon {
+    padding: 2.6rem 1.2rem 2.4rem;
+    text-align: center;
   }
 
-  .footer-strip p {
-    font-size: 0.63rem;
-    letter-spacing: 0.12em;
-    color: #B5A898;
-    line-height: 2;
+  .giant {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2.35rem, 8.6vw, 7.4rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: rgba(178, 162, 146, 0.62);
+    padding-left: 0.1em;
+    user-select: none;
   }
 
-  .footer-strip a { color: #9B6B4B; text-decoration: none; }
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.35rem;
+    margin: 1.7rem 0 1.35rem;
+  }
+
+  .footer-nav a {
+    font-family: 'Questrial', 'Jost', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #1c2023;
+    padding: 0.35rem 0.1rem;
+  }
+
+  .footer-nav a:hover { color: #8d7563; }
+
+  .copy {
+    font-family: 'Questrial', 'Jost', sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #6f6860;
+  }
+
+  .landing :focus-visible {
+    outline: 2px solid #1c2023;
+    outline-offset: 3px;
+  }
 
   /* ── SUBPAGES ── */
   .subpage {
@@ -394,41 +549,43 @@
 
   /* ── DESKTOP ── */
   @media (min-width: 780px) {
-    .landing {
-      flex-direction: row;
-      min-height: 100dvh;
-    }
-
-    .photo-wrap {
-      width: 48%;
-      aspect-ratio: unset;
-      height: 100dvh;
-      position: sticky;
-      top: 0;
-    }
-
-    .content-panel {
-      width: 52%;
-      padding: 5rem 5rem;
-      position: relative;
-    }
-
-    .content-panel::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 10%; bottom: 10%;
-      width: 1px;
-      background: #E8E4DF;
-    }
-
-    h1 { font-size: clamp(3rem, 4.5vw, 4.2rem); }
-    .nav-btn { min-height: 48px; }
     .sub-inner { padding: 3rem 4rem 6rem; }
     .sub-title { font-size: clamp(2.2rem, 4vw, 3.4rem); }
   }
 
+  @media (min-width: 860px) {
+    .index-nav {
+      width: min(1080px, 100%);
+      flex-direction: row;
+      flex-wrap: nowrap;
+      justify-content: center;
+      gap: 0 1.65rem;
+    }
+
+    .index-link,
+    .index-nav .index-link:first-child {
+      border: none;
+      min-height: 48px;
+      padding: 0.45rem 0;
+      font-size: 1.02rem;
+      letter-spacing: 0.18em;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .hero {
+      height: auto;
+      aspect-ratio: 1 / 1.02;
+      min-height: 0;
+    }
+
+    .hero img { object-position: center 42%; }
+    .about { padding-top: 3.4rem; }
+  }
+
   /* ── HOME LOGO ── */
   .home-logo {
+    display: none;
     position: fixed;
     top: 0.9rem;
     right: 0.9rem;
@@ -439,7 +596,6 @@
     background: #FBF8F4;
     border: 1px solid #E4DCD1;
     box-shadow: 0 2px 10px rgba(26, 22, 18, 0.12);
-    display: flex;
     align-items: center;
     justify-content: center;
     -webkit-tap-highlight-color: transparent;
@@ -455,12 +611,18 @@
 
   .home-logo svg { width: 30px; height: 30px; display: block; }
 
+  body:has(.subpage.open) .home-logo,
+  body:has(.subpage:target) .home-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   @media (max-width: 760px) {
     .sub-inner { padding-top: 3.9rem; }
   }
 
   @media (min-width: 1100px) {
-    .content-panel { padding: 6rem; }
     .home-logo { top: 1.4rem; right: 1.4rem; width: 56px; height: 56px; }
     .home-logo svg { width: 36px; height: 36px; }
   }
@@ -488,48 +650,71 @@
   </svg>
 </a>
 
-<div class="landing">
+<main class="landing">
 
-  <div class="photo-wrap">
-    <img src="20210703_112800.jpg" alt="Elaina Price">
-  </div>
+  <header class="mast">
+    <a class="wordmark" href="#" onclick="goHome();return false;">Elaina Price</a>
+  </header>
 
-  <div class="content-panel">
+  <section class="hero" aria-label="Portrait of Elaina Price">
+    <img src="20210703_112800.jpg" alt="Elaina Price" width="2736" height="2736" fetchpriority="high">
+    <div class="hero-wash" aria-hidden="true"></div>
+  </section>
 
-    <h1>Elaina <em>Price</em></h1>
-
-    <p class="section-heading">Redefining Expertise in Real Estate</p>
-
+  <section class="about sheet" aria-labelledby="about-heading">
+    <h1 class="section-head" id="about-heading">
+      <span class="kicker">About</span>
+      <span class="flourish">Elaina Price</span>
+    </h1>
+    <p class="tagline">Redefining Expertise in Real Estate</p>
     <div class="bio">
       <p>Elaina is the Principal and Co-Founder of Ethos Properties, a real estate partnership founded in 2014, formerly as E &amp; J Ventures. Leveraging her background in corporate real estate, she grew the business from a passion project into a robust investment and development portfolio.</p>
       <p>Her 20+ year career in complex commercial real estate—notably within the demanding sectors of oil and gas operations—shapes her deep understanding of surface use, mineral ownership, severed estates, and intricate title mechanics. This rigorous analytical foundation gives Elaina a rare command over property assets that far exceeds standard industry boundaries.</p>
       <p>Running parallel to her technical real estate expertise is a decades-long creative endeavor in photography, interior rehabilitation, and landscape design. This unique synergy allows her to analyze an asset from the ground up, navigating complex legal frameworks while executing the comprehensive interior and exterior curation needed to realize a property's full potential.</p>
     </div>
+  </section>
 
-    <nav class="nav-buttons" aria-label="Site navigation">
-      <a class="nav-btn" href="#page-overview" onclick="openPage('overview');return false;">
-        Expertise <span class="arrow">&rarr;</span>
-      </a>
-      <a class="nav-btn" href="#page-testimonials" onclick="openPage('testimonials');return false;">
-        Testimonials <span class="arrow">&rarr;</span>
-      </a>
-      <a class="nav-btn" href="#page-portfolio" onclick="openPage('portfolio');return false;">
-        Portfolio <span class="arrow">&rarr;</span>
-      </a>
-      <a class="nav-btn" href="#page-blog" onclick="openPage('blog');return false;">
-        Blog <span class="arrow">&rarr;</span>
-      </a>
-      <a class="nav-btn" href="#page-connect" onclick="openPage('connect');return false;">
-        Connect <span class="arrow">&rarr;</span>
-      </a>
+  <hr class="rule">
+
+  <section class="explore sheet" aria-labelledby="explore-heading">
+    <h2 class="section-head" id="explore-heading">
+      <span class="kicker">Explore</span>
+    </h2>
+    <nav class="index-nav" aria-label="Site navigation">
+      <a class="index-link" href="#page-overview" onclick="openPage('overview');return false;">Expertise</a>
+      <a class="index-link" href="#page-testimonials" onclick="openPage('testimonials');return false;">Testimonials</a>
+      <a class="index-link" href="#page-portfolio" onclick="openPage('portfolio');return false;">Portfolio</a>
+      <a class="index-link" href="#page-blog" onclick="openPage('blog');return false;">Blog</a>
+      <a class="index-link" href="#page-connect" onclick="openPage('connect');return false;">Connect</a>
     </nav>
+  </section>
 
-    <div class="footer-strip">
-      <p>&copy; Elaina Price 2026</p>
-    </div>
+  <hr class="rule">
 
-  </div>
-</div>
+  <section class="newsletter sheet" aria-labelledby="newsletter-heading">
+    <h2 class="nl-title" id="newsletter-heading">Subscribe</h2>
+    <p class="nl-lead">Enter your email and each new post will arrive in your inbox.</p>
+    <form class="nl-form" onsubmit="return subscribeEmail(event)">
+      <input type="email" name="email" required placeholder="Email" aria-label="Email address" autocomplete="email">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Sign up</button>
+      <p class="form-note" role="status"></p>
+    </form>
+  </section>
+
+  <footer class="colophon">
+    <p class="giant" aria-hidden="true">Elaina Price</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#page-overview" onclick="openPage('overview');return false;">Expertise</a>
+      <a href="#page-testimonials" onclick="openPage('testimonials');return false;">Testimonials</a>
+      <a href="#page-portfolio" onclick="openPage('portfolio');return false;">Portfolio</a>
+      <a href="#page-blog" onclick="openPage('blog');return false;">Blog</a>
+      <a href="#page-connect" onclick="openPage('connect');return false;">Connect</a>
+    </nav>
+    <p class="copy">&copy; Elaina Price 2026</p>
+  </footer>
+
+</main>
 
 
 <!-- OVERVIEW -->
@@ -778,11 +963,11 @@
       <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 400; color: #1A1612; margin: 0 0 0.6rem 0;">Get new posts by email</h3>
       <p style="font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: #5A5049; margin: 0 0 1rem 0; line-height: 1.6;">Enter your email and each new post will arrive in your inbox.</p>
       <form id="subscribe-form" onsubmit="return subscribeEmail(event)" style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
-        <input type="email" id="sub-email" required placeholder="Your email address" aria-label="Email address" style="flex: 1 1 220px; padding: 0.7rem 0.9rem; font-family: 'Cormorant Garamond', serif; font-size: 1rem; border: 1px solid #D9D2C9; background: #FFFFFF; color: #1A1612; border-radius: 2px;">
-        <input type="text" id="sub-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0;">
-        <button type="submit" id="sub-btn" style="padding: 0.7rem 1.4rem; font-family: 'Cormorant Garamond', serif; font-size: 1rem; background: #9B6B4B; color: #FFFFFF; border: none; border-radius: 2px; cursor: pointer;">Subscribe</button>
+        <input type="email" name="email" required placeholder="Your email address" aria-label="Email address" style="flex: 1 1 220px; padding: 0.7rem 0.9rem; font-family: 'Cormorant Garamond', serif; font-size: 1rem; border: 1px solid #D9D2C9; background: #FFFFFF; color: #1A1612; border-radius: 2px;">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0;">
+        <button type="submit" style="padding: 0.7rem 1.4rem; font-family: 'Cormorant Garamond', serif; font-size: 1rem; background: #9B6B4B; color: #FFFFFF; border: none; border-radius: 2px; cursor: pointer;">Subscribe</button>
+        <p role="status" style="flex: 1 1 100%; font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: #5A5049; margin: 0.2rem 0 0 0; line-height: 1.6;"></p>
       </form>
-      <p id="sub-msg" role="status" style="font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: #5A5049; margin: 0.8rem 0 0 0; line-height: 1.6;"></p>
     </div>
   </div>
 </div>
@@ -1673,9 +1858,11 @@
 
   function subscribeEmail(e) {
     e.preventDefault();
-    var btn = document.getElementById('sub-btn');
-    var msg = document.getElementById('sub-msg');
-    var emailInput = document.getElementById('sub-email');
+    var form = e.target;
+    var btn = form.querySelector('[type="submit"]');
+    var msg = form.querySelector('[role="status"]');
+    var emailInput = form.querySelector('input[type="email"]');
+    var trap = form.querySelector('input[name="website"]');
     btn.disabled = true;
     msg.textContent = 'One moment...';
     fetch('/api/subscribe', {
@@ -1683,7 +1870,7 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         email: emailInput.value,
-        website: document.getElementById('sub-website').value
+        website: trap ? trap.value : ''
       })
     })
       .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
