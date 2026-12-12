@@ -106,44 +106,6 @@
       linear-gradient(to top, rgba(244, 242, 236, 0.2), rgba(244, 242, 236, 0) 14%);
   }
 
-  .seal {
-    position: absolute;
-    right: 4.5%;
-    bottom: 7%;
-    width: 124px;
-    height: 124px;
-    border-radius: 50%;
-    background: rgba(244, 242, 236, 0.9);
-    color: #1c2023;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.15rem;
-    box-shadow:
-      inset 0 0 0 1px #bba491,
-      inset 0 0 0 6px rgba(244, 242, 236, 0.9),
-      inset 0 0 0 7px #b2a292;
-  }
-
-  .seal-kicker {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 400;
-    font-size: 0.62rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    padding-left: 0.2em;
-    line-height: 1;
-  }
-
-  .seal-year {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 400;
-    font-size: 1.65rem;
-    letter-spacing: 0.06em;
-    line-height: 1;
-  }
-
   .sheet {
     width: min(760px, calc(100% - 2.4rem));
     margin: 0 auto;
@@ -618,16 +580,6 @@
     }
 
     .hero img { object-position: center 42%; }
-
-    .seal {
-      width: 96px;
-      height: 96px;
-      right: 4%;
-      bottom: 5%;
-    }
-
-    .seal-kicker { font-size: 0.52rem; letter-spacing: 0.16em; }
-    .seal-year { font-size: 1.3rem; }
     .about { padding-top: 3.4rem; }
   }
 
@@ -707,10 +659,6 @@
   <section class="hero" aria-label="Portrait of Elaina Price">
     <img src="20210703_112800.jpg" alt="Elaina Price" width="2736" height="2736" fetchpriority="high">
     <div class="hero-wash" aria-hidden="true"></div>
-    <p class="seal" role="img" aria-label="Established 2014">
-      <span class="seal-kicker">Established</span>
-      <span class="seal-year">2014</span>
-    </p>
   </section>
 
   <section class="about sheet" aria-labelledby="about-heading">
