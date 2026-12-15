@@ -53,34 +53,6 @@
     font-weight: 400;
   }
 
-  .mast {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 5;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1.45rem 1.25rem 2.2rem;
-    background: linear-gradient(to bottom, rgba(244, 242, 236, 0.42) 0%, rgba(244, 242, 236, 0.08) 62%, rgba(244, 242, 236, 0) 100%);
-  }
-
-  .wordmark {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 400;
-    font-size: clamp(1.14rem, 2.4vw, 1.55rem);
-    letter-spacing: 0.42em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: #1c2023;
-    padding-left: 0.42em;
-    line-height: 1;
-    text-shadow: 0 0 16px #f4f2ec, 0 0 6px #f4f2ec, 0 1px 0 rgba(244, 242, 236, 0.95);
-  }
-
-  .wordmark:hover { color: #8d7563; }
-
   .hero {
     position: relative;
     height: clamp(520px, 78vh, 900px);
@@ -101,9 +73,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background:
-      linear-gradient(to bottom, rgba(244, 242, 236, 0.18), rgba(244, 242, 236, 0) 18%),
-      linear-gradient(to top, rgba(244, 242, 236, 0.2), rgba(244, 242, 236, 0) 14%);
+    background: linear-gradient(to top, rgba(244, 242, 236, 0.2), rgba(244, 242, 236, 0) 14%);
   }
 
   .sheet {
@@ -198,6 +168,8 @@
     padding: 0.85rem 0.4rem 0.85rem 0.28em;
     border-bottom: 1px solid #bba491;
   }
+
+  .explore .index-nav { margin-top: 0; }
 
   .index-nav .index-link:first-child { border-top: 1px solid #bba491; }
   .index-link:hover { color: #8d7563; }
@@ -346,6 +318,18 @@
 
   .subpage.open { display: block; }
   .subpage:target { display: block; }
+
+  /* Blog posts use the home page text face. Titles stay in the home page serif. */
+  [id^="page-blog-"] {
+    font-family: 'Questrial', 'Jost', sans-serif;
+    font-weight: 400;
+  }
+
+  [id^="page-blog-"] .sub-body {
+    font-family: 'Questrial', 'Jost', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
 
   .sub-inner {
     padding: 2.4rem 1.6rem 5rem;
@@ -652,10 +636,6 @@
 
 <main class="landing">
 
-  <header class="mast">
-    <a class="wordmark" href="#" onclick="goHome();return false;">Elaina Price</a>
-  </header>
-
   <section class="hero" aria-label="Portrait of Elaina Price">
     <img src="20210703_112800.jpg" alt="Elaina Price" width="2736" height="2736" fetchpriority="high">
     <div class="hero-wash" aria-hidden="true"></div>
@@ -663,7 +643,6 @@
 
   <section class="about sheet" aria-labelledby="about-heading">
     <h1 class="section-head" id="about-heading">
-      <span class="kicker">About</span>
       <span class="flourish">Elaina Price</span>
     </h1>
     <p class="tagline">Redefining Expertise in Real Estate</p>
@@ -676,10 +655,7 @@
 
   <hr class="rule">
 
-  <section class="explore sheet" aria-labelledby="explore-heading">
-    <h2 class="section-head" id="explore-heading">
-      <span class="kicker">Explore</span>
-    </h2>
+  <section class="explore sheet">
     <nav class="index-nav" aria-label="Site navigation">
       <a class="index-link" href="#page-overview" onclick="openPage('overview');return false;">Expertise</a>
       <a class="index-link" href="#page-testimonials" onclick="openPage('testimonials');return false;">Testimonials</a>
@@ -872,22 +848,8 @@
       </div>
       <div class="item">
         <div class="item-label">Email</div>
-        <h3><a href="mailto:elaina.d.price@gmail.com" style="color:#1A1612;text-decoration:none;">Send me an email</a></h3>
+        <h3><a href="mailto:elaina.d.price@gmail.com" style="color:#1A1612;text-decoration:none;">For business inquiries, send me an email</a></h3>
         <p><a href="mailto:elaina.d.price@gmail.com" style="color:#9B6B4B;text-decoration:none;">elaina.d.price@gmail.com</a></p>
-      </div>
-    </div>
-
-
-    <div class="sub-eyebrow" style="margin-top: 3rem; margin-bottom: 1.2rem;">Memberships</div>
-    <div class="item-list" style="margin-top: 0;">
-      <div class="item">
-        <h3>Colorado Mycological Society</h3>
-      </div>
-      <div class="item">
-        <h3>Colorado Cactus &amp; Succulent Society</h3>
-      </div>
-      <div class="item">
-        <h3>American Iris Society</h3>
       </div>
     </div>
   </div>
