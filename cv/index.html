@@ -35,6 +35,16 @@
       color: #7a5a63;
       text-decoration: underline;
     }
+    .back-foot {
+      margin: 0;
+      padding: 8px 28px 36px;
+    }
+    .back-foot a {
+      color: #7a5a63;
+      font-size: 16px;
+      text-decoration: none;
+      border-bottom: 1px solid #7a5a63;
+    }
     .doc {
       display: grid;
       grid-template-columns: 300px 1fr;
@@ -237,5 +247,15 @@
       </div>
     </main>
   </div>
+  <p class="back-foot"><a id="cv-back" href="/">&larr; Back</a></p>
+  <script>
+    document.getElementById('cv-back').addEventListener('click', function(e) {
+      var sameSite = document.referrer && document.referrer.indexOf(location.host) !== -1;
+      if (sameSite && history.length > 1) {
+        e.preventDefault();
+        history.back();
+      }
+    });
+  </script>
 </body>
 </html>

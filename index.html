@@ -319,6 +319,30 @@
   .subpage.open { display: block; }
   .subpage:target { display: block; }
 
+  .page-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 2.8rem;
+    padding: 0.55rem 0;
+    min-height: 44px;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #9B6B4B;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    line-height: 1;
+    color: #9B6B4B;
+    cursor: pointer;
+  }
+
+  .page-back:hover { color: #1A1612; }
+
+  .page-back:focus-visible {
+    outline: 2px solid #1A1612;
+    outline-offset: 3px;
+  }
+
   /* Blog posts use the home page text face. Titles stay in the home page serif. */
   [id^="page-blog-"] {
     font-family: 'Questrial', 'Jost', sans-serif;
@@ -669,7 +693,7 @@
 
   <section class="newsletter sheet" aria-labelledby="newsletter-heading">
     <h2 class="nl-title" id="newsletter-heading">Subscribe</h2>
-    <p class="nl-lead">Enter your email to stay up to date and in-the-know with my latest real estate posts and stories.</p>
+    <p class="nl-lead">Stay up to date and in the know with my latest real estate posts and stories.</p>
     <form class="nl-form" onsubmit="return subscribeEmail(event)">
       <input type="email" name="email" required placeholder="Email" aria-label="Email address" autocomplete="email">
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1777,49 +1801,103 @@
 </div>
 
 <script>
-  function openPage(id) {
-    var el = document.getElementById('page-' + id);
-    el.classList.add('open');
-    el.scrollTop = 0;
-    document.body.style.overflow = 'hidden';
-  }
+  var navStack = [];
 
-  function closePage() {
+  function showView(id) {
     document.querySelectorAll('.subpage').forEach(function(p) {
       p.classList.remove('open');
     });
-    document.body.style.overflow = '';
+    if (!id || id === 'home') {
+      document.body.style.overflow = '';
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      return;
+    }
+    var el = document.getElementById(id);
+    if (!el) {
+      document.body.style.overflow = '';
+      return;
+    }
+    el.classList.add('open');
+    el.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    var hashPost = location.hash.match(/^#(?:page-)?blog-(\d+)$/);
+    if (hashPost && id !== 'page-blog-' + hashPost[1]) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  }
+
+  function currentView() {
+    var open = document.querySelectorAll('.subpage.open');
+    if (!open.length) return 'home';
+    for (var i = open.length - 1; i >= 0; i--) {
+      if (open[i].id.indexOf('page-blog-') === 0) return open[i].id;
+    }
+    return open[open.length - 1].id;
+  }
+
+  function openPage(id) {
+    var next = 'page-' + id;
+    var cur = currentView();
+    if (cur !== next) navStack.push(cur);
+    showView(next);
+  }
+
+  function closePage() {
+    navStack = [];
+    showView('home');
   }
 
   function goHome() {
     closePage();
-    if (location.hash) history.replaceState(null, '', location.pathname);
     window.scrollTo({ top: 0 });
   }
 
   function openBlogPost(num) {
-    var el = document.getElementById('page-blog-' + num);
-    el.classList.add('open');
-    el.scrollTop = 0;
-    document.body.style.overflow = 'hidden';
+    var next = 'page-blog-' + num;
+    var cur = currentView();
+    if (cur !== next) navStack.push(cur);
+    showView(next);
   }
 
   function closeBlogPost() {
-    document.querySelectorAll('[id^="page-blog-"]').forEach(function(p) {
-      p.classList.remove('open');
-    });
-    document.getElementById('page-blog').classList.add('open');
-    document.getElementById('page-blog').scrollTop = 0;
+    goBack();
+  }
+
+  function goBack() {
+    if (navStack.length) {
+      showView(navStack.pop());
+      return;
+    }
+    if (currentView().indexOf('page-blog-') === 0) {
+      showView('page-blog');
+      return;
+    }
+    showView('home');
   }
 
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') closePage();
   });
 
-  // Links in emails open a post directly, for example elainaprice.com/#blog-22
+  document.querySelectorAll('.subpage .sub-inner').forEach(function(inner) {
+    var back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'page-back';
+    back.innerHTML = '<span aria-hidden="true">&larr;</span> Back';
+    back.addEventListener('click', goBack);
+    inner.appendChild(back);
+  });
+
+  document.querySelectorAll('.subpage button').forEach(function(btn) {
+    if (btn.classList.contains('page-back')) return;
+    if (btn.textContent.trim() === 'Back') btn.onclick = goBack;
+  });
+
+  // Links in emails open a post directly, for example elainaprice.com/#blog-22.
+  // No history is recorded, so Back falls through to the blog list.
   window.addEventListener('load', function() {
     var m = location.hash.match(/^#(?:page-)?blog-(\d+)$/);
-    if (m && document.getElementById('page-blog-' + m[1])) openBlogPost(m[1]);
+    if (m && document.getElementById('page-blog-' + m[1])) showView('page-blog-' + m[1]);
   });
 
   function subscribeEmail(e) {
