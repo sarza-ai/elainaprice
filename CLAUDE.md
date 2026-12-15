@@ -2,6 +2,8 @@
 
 Personal website for Elaina Price, hosted on Vercel with auto-deploy on push to main.
 
+New blog posts go at the bottom of the on-page blog list. The RSS feed stays newest-first, so a new post is the first `<item>` in `rss.xml` and the last link in the blog list. Post anchors stay `#blog-N` and are not renumbered.
+
 ## Skills
 
 These external skills enhance website design and testing work:
