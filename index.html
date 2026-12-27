@@ -604,6 +604,29 @@
     .about { padding-top: 3.4rem; }
   }
 
+  /* Square portrait cannot fill a short, wide desktop banner without
+     cropping the subjects. Show the full photograph, sized to the viewport. */
+  @media (min-width: 701px) {
+    .hero {
+      height: auto;
+      min-height: 0;
+      display: flex;
+      justify-content: center;
+      background: #f4f2ec;
+      padding: 1.35rem 1.25rem 0.35rem;
+    }
+
+    .hero img {
+      /* Leave room under the portrait for the name and tagline on laptop screens. */
+      width: min(100%, calc(100vh - 15rem), 920px);
+      height: auto;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+
   /* ── HOME LOGO ── */
   .home-logo {
     display: none;
