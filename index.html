@@ -369,9 +369,13 @@
   }
 
   .sub-inner {
-    padding: 2.4rem 1.6rem 5rem;
+    padding: 2.4rem 1.6rem 2.4rem;
     max-width: 720px;
     margin: 0 auto;
+  }
+
+  .subpage .colophon {
+    background: #f4f2ec;
   }
 
   .sub-eyebrow {
@@ -570,7 +574,7 @@
 
   /* ── DESKTOP ── */
   @media (min-width: 780px) {
-    .sub-inner { padding: 3rem 4rem 6rem; }
+    .sub-inner { padding: 3rem 4rem 2.6rem; }
     .sub-title { font-size: clamp(2.2rem, 4vw, 3.4rem); }
   }
 
@@ -1916,6 +1920,14 @@
 <script>
   var navStack = [];
 
+  function hashViewId() {
+    var hash = location.hash || '';
+    var blog = hash.match(/^#(?:page-)?blog-(\d+)$/);
+    if (blog) return 'page-blog-' + blog[1];
+    if (/^#page-(overview|testimonials|portfolio|blog|connect)$/.test(hash)) return hash.slice(1);
+    return '';
+  }
+
   function showView(id) {
     document.querySelectorAll('.subpage').forEach(function(p) {
       p.classList.remove('open');
@@ -1933,8 +1945,7 @@
     el.classList.add('open');
     el.scrollTop = 0;
     document.body.style.overflow = 'hidden';
-    var hashPost = location.hash.match(/^#(?:page-)?blog-(\d+)$/);
-    if (hashPost && id !== 'page-blog-' + hashPost[1]) {
+    if (location.hash && hashViewId() !== id) {
       history.replaceState(null, '', location.pathname + location.search);
     }
   }
@@ -2001,13 +2012,27 @@
     inner.appendChild(back);
   });
 
+  (function addSubpageFooters() {
+    var source = document.querySelector('.landing .footer-nav');
+    if (!source) return;
+    document.querySelectorAll('.subpage').forEach(function(page) {
+      var footer = document.createElement('footer');
+      footer.className = 'colophon';
+      footer.appendChild(source.cloneNode(true));
+      page.appendChild(footer);
+    });
+  })();
+
+  function openFromHash() {
+    var id = hashViewId();
+    if (id && document.getElementById(id)) showView(id);
+  }
 
   // Links in emails open a post directly, for example elainaprice.com/#blog-22.
   // No history is recorded, so Back falls through to the blog list.
-  window.addEventListener('load', function() {
-    var m = location.hash.match(/^#(?:page-)?blog-(\d+)$/);
-    if (m && document.getElementById('page-blog-' + m[1])) showView('page-blog-' + m[1]);
-  });
+  // Section hashes such as /#page-overview open the matching page the same way.
+  window.addEventListener('load', openFromHash);
+  window.addEventListener('hashchange', openFromHash);
 
   function subscribeEmail(e) {
     e.preventDefault();
