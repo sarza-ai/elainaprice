@@ -7,7 +7,7 @@
   <title>Elaina D. Price CV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Questrial&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --slate: #34353f;
@@ -168,11 +168,34 @@
       .dl { top: 8px; right: 8px; padding: 6px 10px; font-size: 10px; }
     }
 
+    .colophon {
+      padding: 2.6rem 1.2rem 2.4rem;
+      text-align: center;
+      background: #f4f2ec;
+    }
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.35rem;
+      margin: 0;
+    }
+    .footer-nav a {
+      font-family: 'Questrial', 'Source Sans 3', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #1c2023;
+      padding: 0.35rem 0.1rem;
+    }
+    .footer-nav a:hover { color: #8d7563; }
+
     @media print {
       @page { size: letter; margin: 0; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       body { background: #fff; font-size: 13px; line-height: 1.5; }
-      .back, .back-foot, .dl { display: none; }
+      .back, .back-foot, .dl, .colophon { display: none; }
       .doc {
         box-shadow: none;
         max-width: none;
@@ -237,6 +260,15 @@
     </main>
   </div>
   <p class="back-foot"><a id="cv-back" href="/">&larr; Back</a></p>
+  <footer class="colophon">
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/#page-overview">Expertise</a>
+      <a href="/#page-testimonials">Testimonials</a>
+      <a href="/#page-portfolio">Portfolio</a>
+      <a href="/#page-blog">Blog</a>
+      <a href="/#page-connect">Connect</a>
+    </nav>
+  </footer>
   <script>
     document.getElementById('cv-back').addEventListener('click', function(e) {
       var sameSite = document.referrer && document.referrer.indexOf(location.host) !== -1;
