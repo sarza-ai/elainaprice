@@ -2032,6 +2032,7 @@
   // No history is recorded, so Back falls through to the blog list.
   // Section hashes such as /#page-overview open the matching page the same way.
   window.addEventListener('load', openFromHash);
+  window.addEventListener('hashchange', openFromHash);
 
   function subscribeEmail(e) {
     e.preventDefault();
