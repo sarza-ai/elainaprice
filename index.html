@@ -378,6 +378,11 @@
     background: #f4f2ec;
   }
 
+  .subpage .colophon :focus-visible {
+    outline: 2px solid #1c2023;
+    outline-offset: 3px;
+  }
+
   .sub-eyebrow {
     font-size: 0.58rem;
     font-weight: 500;
@@ -2017,13 +2022,10 @@
   });
 
   (function addSubpageFooters() {
-    var source = document.querySelector('.landing .footer-nav');
+    var source = document.querySelector('.landing .colophon');
     if (!source) return;
     document.querySelectorAll('.subpage').forEach(function(page) {
-      var footer = document.createElement('footer');
-      footer.className = 'colophon';
-      footer.appendChild(source.cloneNode(true));
-      page.appendChild(footer);
+      page.appendChild(source.cloneNode(true));
     });
   })();
 

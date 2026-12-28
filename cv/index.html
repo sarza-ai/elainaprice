@@ -7,7 +7,7 @@
   <title>Elaina D. Price CV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Questrial&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=Jost:wght@400&family=Montserrat:wght@500;600;700&family=Questrial&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --slate: #34353f;
@@ -173,15 +173,27 @@
       text-align: center;
       background: #f4f2ec;
     }
+    .giant {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2.35rem, 8.6vw, 7.4rem);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: rgba(178, 162, 146, 0.62);
+      padding-left: 0.1em;
+      user-select: none;
+    }
     .footer-nav {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 0.75rem 1.35rem;
-      margin: 0;
+      margin: 1.7rem 0 1.35rem;
     }
     .footer-nav a {
-      font-family: 'Questrial', 'Source Sans 3', sans-serif;
+      font-family: 'Questrial', 'Jost', sans-serif;
       font-size: 0.68rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -190,6 +202,17 @@
       padding: 0.35rem 0.1rem;
     }
     .footer-nav a:hover { color: #8d7563; }
+    .copy {
+      font-family: 'Questrial', 'Jost', sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6f6860;
+    }
+    .colophon :focus-visible {
+      outline: 2px solid #1c2023;
+      outline-offset: 3px;
+    }
 
     @media print {
       @page { size: letter; margin: 0; }
@@ -261,6 +284,7 @@
   </div>
   <p class="back-foot"><a id="cv-back" href="/">&larr; Back</a></p>
   <footer class="colophon">
+    <p class="giant" aria-hidden="true">Elaina Price</p>
     <nav class="footer-nav" aria-label="Footer">
       <a href="/#page-overview">Expertise</a>
       <a href="/#page-testimonials">Testimonials</a>
@@ -268,6 +292,7 @@
       <a href="/#page-blog">Blog</a>
       <a href="/#page-connect">Connect</a>
     </nav>
+    <p class="copy">&copy; Elaina Price 2026</p>
   </footer>
   <script>
     document.getElementById('cv-back').addEventListener('click', function(e) {
