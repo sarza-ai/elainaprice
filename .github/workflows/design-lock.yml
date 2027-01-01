@@ -1,0 +1,42 @@
+name: Design lock
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  visual-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: design-lock/package-lock.json
+
+      - name: Install design-lock dependencies
+        working-directory: design-lock
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        working-directory: design-lock
+        run: npx playwright install --with-deps chromium
+
+      - name: Compare screenshots to the approved baseline
+        working-directory: design-lock
+        run: npm run check
+
+      - name: Upload screenshot diffs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: design-lock-diffs
+          path: design-lock/diff
+          if-no-files-found: ignore
